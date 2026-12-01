@@ -1,3 +1,5 @@
+
+
 # GrievanceAi – AI Powered Grievance Management System
 
 An intelligent complaint and grievance redressal platform that uses AI/NLP to automatically categorize user complaints, detect urgency/sentiment, and route them to the appropriate department for faster resolution.
