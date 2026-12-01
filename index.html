@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GrievanceAi</title>
+</head>
+<body>
+  <h2>Submit a Grievance</h2>
+  <form id="grievanceForm">
+    <input type="text" id="user_name" placeholder="Your Name" required /><br><br>
+    <textarea id="description" placeholder="Describe your issue..." required></textarea><br><br>
+    <button type="submit">Submit</button>
+  </form>
+  <pre id="result"></pre>
+
+  <script>
+    document.getElementById("grievanceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/submit-grievance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_name: document.getElementById("user_name").value,
+          description: document.getElementById("description").value
+        })
+      });
+      document.getElementById("result").textContent = JSON.stringify(await res.json(), null, 2);
+    });
+  </script>
+</body>
+</html>
