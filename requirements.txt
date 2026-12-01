@@ -1,0 +1,38 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(title="GrievanceAi API")
+
+class Grievance(BaseModel):
+    user_name: str
+    description: str
+
+def analyze_grievance(text: str):
+    text_lower = text.lower()
+    if any(word in text_lower for word in ["urgent", "emergency", "critical", "immediately"]):
+        priority = "High"
+    else:
+        priority = "Normal"
+
+    if any(word in text_lower for word in ["payment", "bill", "refund", "fee"]):
+        category = "Finance & Billing"
+    elif any(word in text_lower for word in ["water", "road", "electricity", "light"]):
+        category = "Infrastructure"
+    else:
+        category = "General"
+
+    return category, priority
+
+@app.get("/")
+def home():
+    return {"message": "Welcome to GrievanceAi API"}
+
+@app.post("/submit-grievance")
+def submit_grievance(item: Grievance):
+    category, priority = analyze_grievance(item.description)
+    return {
+        "status": "Submitted",
+        "user": item.user_name,
+        "assigned_category": category,
+        "priority": priority
+    }
